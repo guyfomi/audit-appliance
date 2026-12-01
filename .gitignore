@@ -85,3 +85,5 @@ reports/
 .dotnet/
 .npm/
 .sudo_as_admin_successful
+.m2/
+.lesshst

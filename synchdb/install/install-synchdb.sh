@@ -96,7 +96,7 @@ download_synchdb() {
     else
         warn "Téléchargement depuis le dépôt officiel SynchDB..."
         warn "Remplacer l'URL ci-dessous par l'URL réelle de votre licence"
-        # wget -O "${jar}" "https://releases.synchdb.io/synchdb-oracle-${SYNCHDB_VERSION}.jar"
+        wget -O "${jar}" "https://releases.synchdb.io/synchdb-oracle-${SYNCHDB_VERSION}.jar"
 
         # Pour le développement : créer un jar simulé
         if [[ "${SYNCHDB_VERSION}" == "MOCK" ]] || [[ ! -f "${jar}" ]]; then
