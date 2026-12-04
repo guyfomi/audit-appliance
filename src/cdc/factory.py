@@ -25,6 +25,7 @@ from typing  import Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from cdc.adapter    import CDCAdapter
 from cdc.checkpoint import CheckpointManager
 
 logger = logging.getLogger("audit.cdc.factory")
