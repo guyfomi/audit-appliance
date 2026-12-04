@@ -27,7 +27,7 @@ from engine.risk_manager import RiskRuleManager
 from engine.integrity    import IntegrityEngine
 from engine.persistence  import PersistenceService
 from engine.alerting     import AlertingService
-from engine.archive.partition_manager import PartitionManager
+#from engine.archive.partition_manager import PartitionManager
 
 logger = logging.getLogger("audit.engine.main")
 
@@ -99,10 +99,10 @@ async def main() -> None:
 
     async with AsyncSessionLocal() as session:
         # Partitions
-        pm      = PartitionManager(session)
-        created = await pm.ensure_partitions(months_ahead=2)
-        if created:
-            logger.info({"component": "partitions", "message": f"Created: {created}"})
+       # pm      = PartitionManager(session)
+       # created = await pm.ensure_partitions(months_ahead=2)
+       # if created:
+       #     logger.info({"component": "partitions", "message": f"Created: {created}"})
 
         # Services
         ingestion     = IngestionService(session)
