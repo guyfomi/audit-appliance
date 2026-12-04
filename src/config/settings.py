@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     appliance_version: str = "1.0.0"
 
     # ── Base de données ───────────────────────────────────────────────────────
-    database_url:         str = "postgresql+asyncpg://audit:audit@localhost/audit"
+    database_url:         str = "postgresql+asyncpg://audit:21c2b0d50ce06c580e3c47ab143162cb8047212e25fda09dad938badc52c8eb6@localhost/audit"
     database_pool_size:   int = 20
     database_max_overflow: int = 10
 
@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     api_workers: int = 2
 
     # ── Authentification ──────────────────────────────────────────────────────
-    jwt_secret:          str = Field(default="change-me-in-production", min_length=32)
+    jwt_secret:          str = "seH6U0MAvxtDXRqdXd5XwGO3pGCuqSibzHCd7zzXNjy"
     jwt_expire_minutes:  int = 480
     jwt_algorithm:       str = "HS256"
     mfa_enabled:         bool = False
