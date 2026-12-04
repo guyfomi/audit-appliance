@@ -87,3 +87,4 @@ reports/
 .sudo_as_admin_successful
 .m2/
 .lesshst
+.psql_history
