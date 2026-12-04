@@ -114,6 +114,17 @@ class Settings(BaseSettings):
     backup_local_path:   str = "/mnt/backup"
     backup_encrypt_key:  str = ""  # jamais loggué
 
+    # ── OpenLogReplicator ─────────────────────────────────────────────────────
+    olr_mode:              str = "file"   # "network" | "file"
+    olr_host:              str = "127.0.0.1"
+    olr_port:              int = 9000
+    olr_output_dir:        str = "/var/olr/output"
+    olr_checkpoint_file:   str = "/var/lib/audit-appliance/checkpoints/olr.checkpoint"
+    olr_poll_interval_ms:  int = 200
+    olr_reconnect_delay_s: int = 5
+    olr_file_pattern:      str = "*.json"
+    mock_eps:              float = 10.0
+
     @field_validator("jwt_secret")
     @classmethod
     def warn_weak_secret(cls, v: str) -> str:
@@ -124,15 +135,4 @@ class Settings(BaseSettings):
 
 
 # Instance singleton
-settings = Settings()
-
-    # ── OpenLogReplicator ─────────────────────────────────────────────────────
-    olr_mode:              str = "network"   # "network" | "file"
-    olr_host:              str = "127.0.0.1"
-    olr_port:              int = 9000
-    olr_output_dir:        str = "/var/olr/output"
-    olr_checkpoint_file:   str = "/var/lib/audit-appliance/checkpoints/olr.checkpoint"
-    olr_poll_interval_ms:  int = 200
-    olr_reconnect_delay_s: int = 5
-    olr_file_pattern:      str = "*.json"
-    mock_eps:              float = 10.0
+settings = Settings()    
