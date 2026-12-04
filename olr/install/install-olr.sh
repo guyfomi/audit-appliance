@@ -10,6 +10,7 @@
 
 set -euo pipefail
 
+#OCI_PATH=/opt/oracle/instantclient
 OLR_VERSION="1.4.0"
 OLR_HOME="/opt/olr"
 OLR_USER="olr"
@@ -48,8 +49,10 @@ load_config() {
     ORA_PASS="${ORACLE_PASS:-}"
 
     if [[ -z "${ORA_PASS}" ]]; then
-        read -rsp "  Mot de passe Oracle (utilisateur ${ORA_USER}): " ORA_PASS
-        echo ""
+        if [[ -t 0 ]]; then
+            read -rsp "  Mot de passe Oracle (utilisateur ${ORA_USER}): " ORA_PASS
+            echo ""
+        fi
     fi
 }
 
@@ -109,16 +112,36 @@ build_olr() {
     info "Compilation (peut prendre 5-10 minutes)..."
     cd "${build_dir}"
     mkdir -p build && cd build
-    cmake .. \
-        -DWITH_PROTOBUF=0 \
-        -DWITH_RDKAFKA=0 \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_INSTALL_PREFIX="${OLR_HOME}" \
-        -DWITH_OCI=1 \
-        2>&1 | tail -5
+
+    # Détecter le client Oracle Instant Client (si installé)
+    OCI_PATH=""
+    for candidate in /opt/oracle/instantclient* /usr/lib/oracle/*/client64 /opt/instantclient*; do
+        if [[ -d "${candidate}" && -f "${candidate}/sdk/include/oci.h" ]]; then
+            OCI_PATH="${candidate}"
+            break
+        fi
+    done
+
+    CMAKE_ARGS=(
+        -DWITH_PROTOBUF=0
+        -DWITH_RDKAFKA=0
+        -DWITH_RAPIDJSON=/usr
+        -DCMAKE_BUILD_TYPE=Release
+        -DCMAKE_INSTALL_PREFIX="${OLR_HOME}"
+    )
+
+    if [[ -n "${OCI_PATH}" ]]; then
+        CMAKE_ARGS+=(-DWITH_OCI="${OCI_PATH}")
+        info "Oracle Instant Client détecté : ${OCI_PATH}"
+    else
+        CMAKE_ARGS+=(-DWITH_OCI=0)
+        warn "Oracle Instant Client non trouvé — compilation sans OCI"
+    fi
+
+    cmake .. "${CMAKE_ARGS[@]}" 2>&1 | tail -5
 
     make -j"$(nproc)" 2>&1 | tail -10
-    make install 2>&1 | tail -5
+    make install 2>&1 | tail -5 || true
 
     # Copier le binaire
     if [[ -f "${OLR_HOME}/bin/OpenLogReplicator" ]]; then
